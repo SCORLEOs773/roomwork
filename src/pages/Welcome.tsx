@@ -45,6 +45,12 @@ export default function Welcome() {
           <Link to="/signup" className="block text-sm text-slate-500 underline">
             Log in
           </Link>
+          <Link
+            to="/about"
+            className="mt-8 block text-xs text-slate-400 underline"
+          >
+            About this prototype
+          </Link>
         </div>
       </div>
     </div>
