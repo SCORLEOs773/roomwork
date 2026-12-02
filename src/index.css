@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
   --color-brand-50: #eef2ff;
   --color-brand-100: #e0e7ff;
   --color-brand-500: #6366f1;
@@ -17,18 +20,113 @@ body,
 
 body {
   margin: 0;
-  font-family:
-    Inter,
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    sans-serif;
-  background: #f8fafc;
+  background: #f6f7fb;
   color: #0f172a;
+  -webkit-font-smoothing: antialiased;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+button,
+a {
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+/* Page transition */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-in {
+  animation: fade-up 0.35s ease-out both;
+}
+
+/* Map */
 .leaflet-container {
   width: 100%;
   height: 100%;
-  border-radius: 1rem;
+  z-index: 0;
+  font-family: inherit;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgb(15 23 42 / 0.18);
+}
+
+.rw-pin {
+  position: relative;
+  transform: translate(-50%, -100%);
+  margin-top: -6px;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.25);
+}
+.rw-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: translateX(-50%) rotate(45deg);
+}
+.rw-pin-room {
+  background: #4f46e5;
+  color: #fff;
+}
+.rw-pin-job {
+  background: #f59e0b;
+  color: #451a03;
+}
+
+.rw-origin {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #1e1b4b;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 0 rgb(30 27 75 / 0.5);
+  animation: pulse-ring 2s infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(30 27 75 / 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgb(30 27 75 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(30 27 75 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .rw-origin {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
 }

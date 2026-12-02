@@ -5,6 +5,7 @@ import "leaflet/dist/leaflet.css";
 import "./index.css";
 import App from "./App";
 import AppProvider from "./context/AppProvider";
+import "@fontsource-variable/inter";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

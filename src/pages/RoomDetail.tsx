@@ -17,6 +17,7 @@ import { useApp } from "../context/useApp";
 import { commute, jobFits } from "../lib/geo";
 import { useRequireAccount } from "../lib/useRequireAccount";
 import JobCard from "../components/JobCard";
+import RoomArt from "../components/RoomArt";
 
 export default function RoomDetail() {
   const { id } = useParams();
@@ -69,9 +70,7 @@ export default function RoomDetail() {
         </button>
       </div>
 
-      <div className="flex h-48 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-100 to-brand-50 text-brand-500">
-        <Home size={56} />
-      </div>
+      <RoomArt room={room} size={64} className="h-52 rounded-2xl" />
 
       <div>
         <h1 className="text-2xl font-bold">{room.title}</h1>

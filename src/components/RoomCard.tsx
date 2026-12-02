@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Home, BadgeCheck, Clock } from "lucide-react";
+import { BadgeCheck, Clock, Briefcase } from "lucide-react";
 import type { Room } from "../types";
+import RoomArt from "./RoomArt";
 
 interface Props {
   room: Room;
@@ -18,25 +19,22 @@ export default function RoomCard({
   return (
     <Link
       to={`/rooms/${room.id}`}
-      className={`overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md ${
+      className={`group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:-translate-y-0.5 hover:shadow-lg ${
         horizontal ? "flex" : "block"
       }`}
     >
-      <div
-        className={`relative flex items-center justify-center bg-gradient-to-br from-brand-100 to-brand-50 text-brand-500 ${
-          horizontal ? "w-28 shrink-0" : "h-28"
-        }`}
-      >
-        <Home size={36} />
+      <RoomArt room={room} className={horizontal ? "w-28 shrink-0" : "h-32"}>
         {room.addedDaysAgo <= 7 && (
-          <span className="absolute left-2 top-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+          <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
             New
           </span>
         )}
-      </div>
-      <div className="min-w-0 flex-1 space-y-1 p-3">
+      </RoomArt>
+      <div className="min-w-0 flex-1 space-y-1.5 p-3.5">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-sm font-semibold leading-snug">{room.title}</h3>
+          <h3 className="text-sm font-semibold leading-snug group-hover:text-brand-700">
+            {room.title}
+          </h3>
           {room.idVerified && (
             <BadgeCheck
               size={18}
@@ -45,18 +43,20 @@ export default function RoomCard({
             />
           )}
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs capitalize text-slate-500">
           {room.area} · {room.roomType}
         </p>
-        <p className="text-lg font-bold text-brand-700">
+        <p className="text-xl font-extrabold text-brand-700">
           €{room.rent}
-          <span className="text-xs font-normal text-slate-500"> / month</span>
+          <span className="text-xs font-medium text-slate-500"> / month</span>
         </p>
-        <div className="flex items-center gap-3 text-xs text-slate-600">
-          <span className="flex items-center gap-1">
-            <Clock size={13} /> {minutes} min
+        <div className="flex items-center gap-2 text-xs text-slate-600">
+          <span className="flex items-center gap-1 rounded-full bg-slate-100 px-2 py-1">
+            <Clock size={12} /> {minutes} min
           </span>
-          <span>{nearbyJobs} jobs nearby</span>
+          <span className="flex items-center gap-1 rounded-full bg-amber-50 px-2 py-1 text-amber-800">
+            <Briefcase size={12} /> {nearbyJobs} jobs nearby
+          </span>
         </div>
       </div>
     </Link>
