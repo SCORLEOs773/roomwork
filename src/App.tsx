@@ -7,6 +7,9 @@ import Explore from "./pages/Explore";
 import Search from "./pages/Search";
 import RoomDetail from "./pages/RoomDetail";
 import Cost from "./pages/Cost";
+import Jobs from "./pages/Jobs";
+import JobDetail from "./pages/JobDetail";
+import Timetable from "./pages/Timetable";
 
 export default function App() {
   return (
@@ -18,13 +21,10 @@ export default function App() {
         <Route path="/explore" element={<Explore />} />
         <Route path="/search" element={<Search />} />
         <Route path="/rooms/:id" element={<RoomDetail />} />
-        <Route path="/jobs" element={<Placeholder title="Jobs that fit" />} />
-        <Route path="/jobs/:id" element={<Placeholder title="Job details" />} />
+        <Route path="/jobs" element={<Jobs />} />
+        <Route path="/jobs/:id" element={<JobDetail />} />
         <Route path="/saved" element={<Placeholder title="Saved" />} />
-        <Route
-          path="/timetable"
-          element={<Placeholder title="My timetable" />}
-        />
+        <Route path="/timetable" element={<Timetable />} />
         <Route path="/cost" element={<Cost />} />
       </Route>
     </Routes>

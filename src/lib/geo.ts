@@ -1,5 +1,6 @@
 import type { Job, Room } from "../types";
 import type { AppTimetable } from "./timetable";
+import { weeklyLimit } from "./timetable";
 
 export interface LatLng {
   lat: number;
@@ -53,14 +54,19 @@ export function jobsNearRoom(
   return jobs.filter((j) => commute(room, j).minutes <= maxMinutes);
 }
 
+export function shiftClashes(
+  s: Job["shifts"][number],
+  tt: AppTimetable,
+): boolean {
+  if (s.day === 5) return !tt.sat;
+  if (s.day === 6) return !tt.sun;
+  for (let h = s.start; h < s.end; h++) {
+    if (tt.lectures.includes(`${s.day}-${h}`)) return true;
+  }
+  return false;
+}
+
 export function jobFits(job: Job, tt: AppTimetable): boolean {
-  if (job.hoursPerWeek > tt.maxHours) return false;
-  return job.shifts.every((s) => {
-    if (s.day === 5) return tt.sat;
-    if (s.day === 6) return tt.sun;
-    for (let h = s.start; h < s.end; h++) {
-      if (tt.lectures.includes(`${s.day}-${h}`)) return false;
-    }
-    return true;
-  });
+  if (job.hoursPerWeek > Math.min(tt.maxHours, weeklyLimit(tt))) return false;
+  return job.shifts.every((s) => !shiftClashes(s, tt));
 }
