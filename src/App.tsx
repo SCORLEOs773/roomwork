@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import AppLayout from "./components/AppLayout";
 import Placeholder from "./components/Placeholder";
 import Welcome from "./pages/Welcome";
+import Explore from "./pages/Explore";
 
 export default function App() {
   return (
@@ -13,7 +14,7 @@ export default function App() {
       />
 
       <Route element={<AppLayout />}>
-        <Route path="/explore" element={<Placeholder title="Explore map" />} />
+        <Route path="/explore" element={<Explore />} />
         <Route path="/search" element={<Placeholder title="Rooms" />} />
         <Route
           path="/rooms/:id"
