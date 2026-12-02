@@ -6,18 +6,35 @@ interface Props {
   room: Room;
   minutes: number;
   nearbyJobs: number;
+  horizontal?: boolean;
 }
 
-export default function RoomCard({ room, minutes, nearbyJobs }: Props) {
+export default function RoomCard({
+  room,
+  minutes,
+  nearbyJobs,
+  horizontal = false,
+}: Props) {
   return (
     <Link
       to={`/rooms/${room.id}`}
-      className="block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+      className={`overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md ${
+        horizontal ? "flex" : "block"
+      }`}
     >
-      <div className="flex h-28 items-center justify-center bg-gradient-to-br from-brand-100 to-brand-50 text-brand-500">
+      <div
+        className={`relative flex items-center justify-center bg-gradient-to-br from-brand-100 to-brand-50 text-brand-500 ${
+          horizontal ? "w-28 shrink-0" : "h-28"
+        }`}
+      >
         <Home size={36} />
+        {room.addedDaysAgo <= 7 && (
+          <span className="absolute left-2 top-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+            New
+          </span>
+        )}
       </div>
-      <div className="space-y-1 p-3">
+      <div className="min-w-0 flex-1 space-y-1 p-3">
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-sm font-semibold leading-snug">{room.title}</h3>
           {room.idVerified && (

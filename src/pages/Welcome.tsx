@@ -3,7 +3,7 @@ import { MapPin, Clock, ShieldCheck } from "lucide-react";
 
 export default function Welcome() {
   return (
-    <div className="flex min-h-full items-center justify-center bg-gradient-to-b from-brand-50 to-white px-6 py-10">
+    <div className="flex min-h-full items-center justify-center bg-linear-to-b from-brand-50 to-white px-6 py-10">
       <div className="w-full max-w-md text-center">
         <div className="text-3xl font-bold text-brand-700">RoomWork</div>
         <h1 className="mt-6 text-3xl font-bold leading-tight text-slate-900">
