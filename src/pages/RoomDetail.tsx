@@ -3,11 +3,9 @@ import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   Heart,
-  Home,
   BadgeCheck,
   ShieldAlert,
   Camera,
-  Clock,
   Check,
   X,
 } from "lucide-react";
